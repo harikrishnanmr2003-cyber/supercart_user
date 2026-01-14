@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:final_project/product_payments/customer_detail.dart';
 import 'package:flutter/material.dart';
 
 class Address extends StatefulWidget {
@@ -204,6 +205,9 @@ Future Addadres()async{
                     setState(() {
                       Addadres();
                     });
+                    Navigator.push(context, MaterialPageRoute(builder: (context){
+                      return Customed();
+                    }));
 
                 }),
               ],

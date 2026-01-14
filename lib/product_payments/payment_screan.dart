@@ -1,341 +1,82 @@
-
-import 'package:final_project/final_paycredit.dart';
 import 'package:flutter/material.dart';
 
-class Paymentt extends StatefulWidget {
-  const Paymentt({super.key});
+class StockCounter extends StatefulWidget {
+  const StockCounter({super.key});
 
   @override
-  State<Paymentt> createState() => _PaymenttState();
+  State<StockCounter> createState() => _StockCounterState();
 }
 
-class _PaymenttState extends State<Paymentt> {
+class _StockCounterState extends State<StockCounter> {
+  int stock = 1; // initial stock value
+
+  void increaseStock() {
+    setState(() {
+      stock++;
+    });
+  }
+
+  void decreaseStock() {
+    if (stock > 1) {
+      setState(() {
+        stock--;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.indigo,
-        title: Text("Payment",
-        style: TextStyle(
-          color: Colors.white,
-
-        ),
-        )
+        title: const Text("Update Stock"),
       ),
-      body: ListView(
-        scrollDirection: Axis.vertical,
-        children: [
-          Container(
-            height: 40,
-            width: 200,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
 
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text("product details",
-                style: TextStyle(
-                    color: Colors.black
-                ),),
+            const Text(
+              "Available Stock",
+              style: TextStyle(fontSize: 18),
             ),
-          ),
-          Container(
-            height: 534,
-            width: 600,
 
-            child:  Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
+            const SizedBox(height: 10),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
 
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    width: 200,
-                    height: 40,
-                    // color: Colors.grey,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text("JBL Flip6"),
-                    ),
-                  ),
+                IconButton(
+                  onPressed: decreaseStock,
+                  icon: const Icon(Icons.remove_circle, size: 35),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    width: 200,
-                    height: 40,
-                    // color: Colors.grey,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text("quantity = 1 NOS"),
-                    ),
+
+                Text(
+                  stock.toString(),
+                  style: const TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
 
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    width: 200,
-                    height: 40,
-                    // color: Colors.grey,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text("DeliverY ON DEC - 3"),
-                    ),
-                  ),
-                ),
-
-
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    // color: Colors.grey,
-                      height: 350,
-                      width: 600,
-
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Container(
-                              width: 200,
-                              height: 35,
-                              // color: Colors.red,
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text("price details",
-                                  style: TextStyle(
-                                      color: Colors.black
-                                  ),),
-                              ),
-                            ),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  width: 110,
-                                  height: 35,
-                                  // color: Colors.red,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text("product price :-",
-                                      style: TextStyle(
-                                          color: Colors.black
-                                      ),),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  width: 110,
-                                  height: 35,
-                                  //  color: Colors.red,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text("8000/- ",
-                                      style: TextStyle(
-                                          color: Colors.black
-                                      ),),
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  width: 160,
-                                  height: 35,
-                                  // color: Colors.red,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text("delivery charge ",
-                                      style: TextStyle(
-                                          color: Colors.black
-                                      ),),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  width: 160,
-                                  height: 35,
-                                  //  color: Colors.red,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text("20/- ",
-                                      style: TextStyle(
-                                          color: Colors.black
-                                      ),),
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  width: 110,
-                                  height: 35,
-                                  // color: Colors.red,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text("GST 2%",
-                                      style: TextStyle(
-                                          color: Colors.black
-                                      ),),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  width: 110,
-                                  height: 35,
-                                  // color: Colors.red,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text("160",
-                                      style: TextStyle(
-                                          color: Colors.black
-                                      ),),
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  width: 110,
-                                  height: 35,
-                                  // color: Colors.red,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text("Total Amount",
-                                      style: TextStyle(
-                                          color: Colors.black
-                                      ),),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  width: 110,
-                                  height: 35,
-                                  // color: Colors.red,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text("total",
-                                      style: TextStyle(
-                                          color: Colors.black
-                                      ),),
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Container(
-                              width: 110,
-                              height: 35,
-
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text("product price :-",
-                                  style: TextStyle(
-                                      color: Colors.black
-                                  ),),
-                              ),
-                            ),
-                          ),
-
-                        ],
-                      )
-                  ),
+                IconButton(
+                  onPressed: increaseStock,
+                  icon: const Icon(Icons.add_circle, size: 35),
                 ),
               ],
             ),
-          ),
-          Container(
-            height: 50,
-            width: 200,
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text("Payment Methords",
-                style: TextStyle(
-                    color: Colors.black
-                ),),
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Container(
-                  height: 60,
-                  width: 150,
-                  child:MaterialButton(
-                    color: Colors.blue.shade200,
-                      child: Text("cash on delivery",
-                      style: TextStyle(
-                        color: Colors.black
-                      ),),
-                      onPressed: (){
 
-                  }),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Container(
-                  height: 60,
-                  width: 150,
-                  child:MaterialButton(
-                      color: Colors.blue.shade200,
-                      child: Text("cash on delivery",
-                        style: TextStyle(
-                            color: Colors.black
-                        ),),
-                      onPressed: (){
+            const SizedBox(height: 30),
 
-                      }),
-                ),
-              )
-            ],
-          )
-
-
-
-
-
-
-
-
-        ],
+            ElevatedButton(
+              onPressed: () {
+                // later connect this with Firebase
+                print("Updated stock: $stock");
+              },
+              child: const Text("Update Stock"),
+            )
+          ],
+        ),
       ),
     );
   }

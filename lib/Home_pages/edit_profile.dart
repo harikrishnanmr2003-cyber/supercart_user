@@ -20,7 +20,7 @@ class _ProfileState extends State<Profile> {
 
     final Data = {
       "Name" : newname.text,
-      "gmail" : newgmail.text
+      "email" : newgmail.text
 
     };
     await credential.doc(id).update(Data);
@@ -32,7 +32,7 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     final rank = ModalRoute.of(context)!.settings.arguments as Map;
     var edited_name = rank["Name"];
-    var edited_gmail = rank["gmail"];
+    var edited_gmail = rank["email"];
     var docid = rank["id"];
 
     return Scaffold(
@@ -80,7 +80,7 @@ class _ProfileState extends State<Profile> {
                     child: Container(
                       height: 40,
                       width: 200,
-                      color: Colors.grey.shade400,
+                      color: Colors.grey.shade200,
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child:TextField(
@@ -119,7 +119,7 @@ class _ProfileState extends State<Profile> {
                     child: Container(
                       height: 40,
                       width: 200,
-                      color: Colors.grey.shade400,
+                      color: Colors.grey.shade200,
                       child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child:TextField(
@@ -176,21 +176,23 @@ class _ProfileState extends State<Profile> {
               ),
 
 
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: MaterialButton(
-                  color: Colors.blue.shade200,
-                    child: Text("Done",
-                    style: TextStyle(
-                      color: Colors.black
-                    ),),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  MaterialButton(
+                    color: Colors.blue.shade200,
+                      child: Text("Done",
+                      style: TextStyle(
+                        color: Colors.black
+                      ),),
 
-                    onPressed: (){
-                    setState(() {
-                      Update(docid);
-                    });
+                      onPressed: (){
+                      setState(() {
+                        Update(docid);
+                      });
 
-                    }),
+                      }),
+                ],
               )
 
 

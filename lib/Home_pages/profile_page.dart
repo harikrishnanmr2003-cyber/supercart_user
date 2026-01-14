@@ -1,7 +1,5 @@
 import 'dart:io';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:final_project/Home_pages/edit_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_storage/firebase_storage.dart' as firebase_storage;
 //import 'package:image_picker/image_picker.dart';
@@ -63,7 +61,7 @@ class _ProfileeState extends State<Profilee> {
     final args = ModalRoute.of(context)!.settings.arguments as Map;
     var user_images = args['Image'];
     var user_name = args['Name'];
-    var user_gmail = args['gmail'];
+    var user_gmail = args['email'];
 
     return Scaffold(
       appBar: AppBar(

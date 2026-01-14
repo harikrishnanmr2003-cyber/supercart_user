@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:final_project/main.dart';
+import 'package:final_project/privacy/privacy_policy.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -42,11 +43,17 @@ class _UserrState extends State<Userr> {
       ),
       body: StreamBuilder(
         stream: credential.snapshots(),
+
+
+        //FirebaseFirestore.instance
+        //     .collection('Users')
+        //     .where('email', isEqualTo: FirebaseAuth.instance.currentUser!.email)
+        //     .snapshots(),
         builder: (context, snapshot) {
           if(snapshot.hasData) {
 
             return ListView.builder(
-                itemCount: snapshot.data!.docs.length,
+                itemCount: 1,
                 scrollDirection: Axis.vertical,
                 itemBuilder: (context,int index){
                   final snap = snapshot.data!.docs[index];
@@ -69,7 +76,7 @@ class _UserrState extends State<Userr> {
                            arguments: {
                              "Name" : snap["Name"],
                              "Image" : snap["Image"],
-                             "gmail" : snap["gmail"],
+                             "email" : snap["email"],
                              'id':snap.id
                            }
                            );
@@ -82,7 +89,7 @@ class _UserrState extends State<Userr> {
                             title: Text(snap["Name"], style: TextStyle(
                                 color: Colors.black
                             ),),
-                            subtitle: Text(snap["gmail"],
+                            subtitle: Text(snap["email"],
                               style: TextStyle(
                                   color: Colors.black
                               ),),
@@ -105,16 +112,21 @@ class _UserrState extends State<Userr> {
 
 
                       ),
-                      Container(
-                        height: 70,
-                        width: 350,
-                        child: ListTile(
-                          leading: Icon(Icons.lock, color: Colors.black,),
-                          title: Text("Security and Password", style: TextStyle(
-                              color: Colors.black
-                          ),),
+                      InkWell(
+                        onTap: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>Privacy(mdFilename: "Privacy_policy.md")));
+                        },
+                        child: Container(
+                          height: 70,
+                          width: 350,
+                          child: ListTile(
+                            leading: Icon(Icons.lock, color: Colors.black,),
+                            title: Text("Privacy policy", style: TextStyle(
+                                color: Colors.black
+                            ),),
 
 
+                          ),
                         ),
                       ),
                       Container(

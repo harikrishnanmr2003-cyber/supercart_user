@@ -1,5 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:intl/intl.dart';
+
+
 
 import 'package:flutter/material.dart';
 
@@ -12,19 +15,14 @@ class Details extends StatefulWidget {
 
 class _DetailsState extends State<Details> {
 
+
   final CollectionReference product = FirebaseFirestore.instance.collection("Products");
 
 
 
 
 
-  // List clr = [
-  //   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQai6ZYDLX5IGUDYzoUc0_NEP18XD20mjIdQw&s",
-  //   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ60AGv1aOdRw7t-HOVDYjdLxzsHnKU0ddrMA&s",
-  //   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqjYVkP0Qr9yf7oKtM8ymcU-8-Vc_kg51A4Q&s",
-  //   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3QgSHjbp7qGaOQxsBE32HPp1MQjhwW6qzxw&s"
-  //
-  // ];
+
 
   String? SelectedSize ;
   List<String> Size = [
@@ -36,15 +34,41 @@ class _DetailsState extends State<Details> {
 
   ];
 
+  late DateTime orderDate;
+  late DateTime expectedDeliveryDate;
+
+  @override
+  void initState() {
+    super.initState();
+    orderDate = DateTime.now();
+    expectedDeliveryDate = orderDate.add(const Duration(days: 7));
+  }
+
+
+
+
 
   @override
   Widget build(BuildContext context) {
 
+
+
+
     final args = ModalRoute.of(context)!.settings.arguments as Map;
-     var frame =   args["Image"];
-     var rate = args["price"];
+    List frame = args["Image"];
+    var rate = args["price"];
      var content = args["discription"];
      var namee = args["Name"];
+    bool hasSize = args["hasSize"] ?? false;
+    String productId = args["productId"];
+
+
+    print("Images received: $frame");
+    print("Image count: ${frame.length}");
+
+    //  var stocck = args["Stock"];
+    //
+    // bool IsOutOfStock = stocck <=0;
 
 
 
@@ -64,11 +88,11 @@ class _DetailsState extends State<Details> {
             color: Colors.red,)
             )
           ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Icon(Icons.share,
-            color: Colors.white,),
-          )
+          // Padding(
+          //   padding: const EdgeInsets.all(8.0),
+          //   child: Icon(Icons.share,
+          //   color: Colors.white,),
+          // )
         ],
 
 
@@ -90,14 +114,39 @@ class _DetailsState extends State<Details> {
                               decoration: BoxDecoration(
                                   image: DecorationImage(
                                       image: NetworkImage(
-                                       frame[index]
+                                       frame[0]
 
                                       ),
                                       fit: BoxFit.fill
                                   )
                               ),
                             ),
+                            Container(
+                              width: 400,
+                              height: 200,
+                              decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                      image: NetworkImage(
+                                          frame[1]
 
+                                      ),
+                                      fit: BoxFit.fill
+                                  )
+                              ),
+                            ),
+                            Container(
+                              width: 400,
+                              height: 200,
+                              decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                      image: NetworkImage(
+                                          frame[2]
+
+                                      ),
+                                      fit: BoxFit.fill
+                                  )
+                              ),
+                            ),
 
                           ],
                           options: CarouselOptions(
@@ -169,18 +218,30 @@ class _DetailsState extends State<Details> {
                                 // color: Colors.blue,
                                 child: Padding(
                                   padding: const EdgeInsets.all(8.0),
-                                  child: Text(rate,
+                                  child: Text("Rs : $rate",
                                     style: TextStyle(
                                         color: Colors.black,
                                         fontSize: 20
                                     ),),
                                 )
                             ),
-
-
                           ],
                         ),
                       ),
+                      // Container(
+                      //   height: 60,
+                      //   width: 300,
+                      //   color: Colors.white,
+                      //   child:Center(
+                      //     child: Text(IsOutOfStock?"Out of Stock":"Is in stock",
+                      //     style: TextStyle(
+                      //       color: IsOutOfStock?Colors.red:Colors.green
+                      //     ),
+                      //     ),
+                      //   ),
+                      //
+                      // ),
+
                       // Row(
                       //   mainAxisAlignment: MainAxisAlignment.start,
                       //   crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,14 +263,15 @@ class _DetailsState extends State<Details> {
                       //
                       //   ],
                       // ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Container(
+                      if (hasSize)
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Container(
                             width: 200,
                             height: 100,
-                            child:DropdownButtonFormField<String>(
-                              decoration: InputDecoration(
-                                labelText: "Select Shoe Size",
+                            child: DropdownButtonFormField<String>(
+                              decoration: const InputDecoration(
+                                labelText: "Select Size",
                                 border: OutlineInputBorder(),
                               ),
                               value: SelectedSize,
@@ -224,8 +286,23 @@ class _DetailsState extends State<Details> {
                                   SelectedSize = value!;
                                 });
                               },
+                            ),
+                          ),
+                        ),
 
-                            )
+
+                      Card(
+                        elevation: 15,
+                        shadowColor: Colors.black,
+                        child: Container(                                                                       // Delivery date
+                          width: 400,
+                          height: 40,
+                          child: Center(
+                            child: Text("Your expected delivery on $expectedDeliveryDate",
+                            style: TextStyle(
+                              color: Colors.green
+                            ),),
+                          ),
                         ),
                       ),
 
@@ -343,89 +420,13 @@ class _DetailsState extends State<Details> {
                           )
                         ],
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Container(
-                          height: 20,
-                          width: 250,
-                          //color: Colors.green,
-                          child: Text("Louder and powerful sound",
-                            style: TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold
-                            ),
 
-                          ),
 
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Container(
-                          height: 20,
-                          width: 150,
-                          // color: Colors.green,
-                          child: Text("IPX7 waterproof and dustProof",
-                            style: TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold
-                            ),
 
-                          ),
 
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Container(
-                          height: 20,
-                          width: 150,
-                          //color: Colors.green,
-                          child: Text("Light weight",
-                            style: TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold
-                            ),
-
-                          ),
-
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Container(
-                          height: 20,
-                          width: 150,
-                          // color: Colors.green,
-                          child: Text("stireo type",
-                            style: TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold
-                            ),
-
-                          ),
-
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Container(
-                          height: 20,
-                          width: 150,
-                          // color: Colors.green,
-                          child: Text("360 digree surround",
-                            style: TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold
-                            ),
-
-                          ),
-
-                        ),
-                      ),
                       Container(
                         width: 100,
-                        height: 30,
+                        height: 40,
                         //color: Colors.indigo,
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -493,14 +494,17 @@ class _DetailsState extends State<Details> {
                                   onPressed: (){
                                     Navigator.pushNamed(context, "buy",
 
-                                    arguments: {
+                                        arguments: {
 
-                                    namee : args["Name"],
-                                    frame : args["Image"],
-                                      rate : args["price"],
-                                      "id" : args["id"]
+                                          "Name" : args["Name"],
+                                          "Image" : args["Image"],
+                                          "price" : args["price"],
+                                          "id" : args["id"],
+                                          "expectedDeliveryDate": expectedDeliveryDate,
 
-                                    }
+
+
+                                        }
                                     );
 
 

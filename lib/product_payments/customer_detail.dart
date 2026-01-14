@@ -1,9 +1,17 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:final_project/Home_pages/oders_page.dart';
+import 'package:final_project/oder_success.dart';
 import 'package:final_project/product_payments/edit_address.dart';
-
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
+
+import '../oder_data.dart';
+
+
+
+
 
 class Customed extends StatefulWidget {
   const Customed({super.key});
@@ -13,6 +21,7 @@ class Customed extends StatefulWidget {
 }
 
 final CollectionReference adres = FirebaseFirestore.instance.collection("Address");
+final CollectionReference oder = FirebaseFirestore.instance.collection("Oders");
 
 class _CustomedState extends State<Customed> {
 
@@ -24,36 +33,106 @@ class _CustomedState extends State<Customed> {
   bool go = true;
   bool we = false;
 
-  
+  String Quantity='1';
+  String ? Payment;
+  String ? PaymentMethods;
+  late Razorpay razorpay;
+
   @override
+  void initState() {
+    super.initState();
+    razorpay = Razorpay();
+
+
+
+
+
+  }
+
+  void checkOut(int price)async{
+    var options = {
+      "key":'rzp_test_Rxlc2pOlrNaN24',
+      'amount':100*price,
+      'name':'ForHer PVT.Ltd',
+      'description':'ForHer PVT.Ltd',
+      'prefill':{
+        'contact':"7994376029",
+        'email':'harikrishnanmr2003@gmil.com',
+      }
+    };
+    try{
+      razorpay.open(options);
+    }catch (e){
+      print(e.toString());
+    }
+  }
+
+  String? payment; // Using `String?` for nullable type
+
+  String? selectedAddressId;
+  String?  unselectedAddressId;
+
+  int productPrice = 0;   // base price
+  int codCharge = 30;
+  int totalPrice = 0;
+
+  String selectedPayment = ""; // "COD"
+
+
+
+
+
+
+
+  @override
+
   Widget build(BuildContext context) {
 
-   final fund = ModalRoute.of(context)!.settings.arguments as Map;
+    // String? payment; // Using `String?` for nullable type
+    //
+   // String? selectedAddressId;
 
-   var img = fund["Image"];
-   var nme = fund["Name"];
-   var rte = fund["price"];
 
+
+
+    final fund = ModalRoute.of(context)!.settings.arguments as Map;
+
+  var img = fund["Image"];
+  var nme = fund["Name"];
+  var rte = fund["price"];
+  DateTime expectedDeliveryDate = fund["expectedDeliveryDate"];
+    String productId = fund["productId"];
+    productPrice = rte is int
+        ? rte
+        : int.parse(rte.toString());
+
+    totalPrice = productPrice;
+
+
+
+   final last = Provider.of<Oderprovider>(context);
 
     return Scaffold(
       //backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
-        backgroundColor: Colors.indigo,
+        backgroundColor: Colors.indigo.shade400,
         title: Text("Customer Details",
         style: TextStyle(
           color: Colors.white
         ),),
       ),
       body: StreamBuilder(
-        stream: adres.snapshots(),
+        stream:  adres.snapshots(),
         builder: (context, snapshot) {
           if(snapshot.hasData) {
+            // final addresses = snapshot.data!.docs;
+
             return ListView.builder(
-                itemCount: snapshot.data!.docs.length,
+                itemCount: 1,
                 itemBuilder: (context, int index) {
                   final snap = snapshot.data!.docs[index];
               return SizedBox(
-                height: 800,
+                height: 600,
                 child: ListView(
                     scrollDirection: Axis.vertical,
                     children: [
@@ -71,34 +150,77 @@ class _CustomedState extends State<Customed> {
                           ),
                         ),
                       ),
-                      CheckboxMenuButton(value: go,
-                          onChanged: (val) {
-                            val = go;
-                          }, child: Container(
-                              color: Colors.white,
-                              height: 100,
-                              width: 970,
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(snap["House Name"]),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey,
+                                blurRadius: 1.8,
+                                spreadRadius: 1.5,
+                                blurStyle: BlurStyle.normal,
                               )
-                          )),
-                      CheckboxMenuButton(value: we,
-                          onChanged: (val) {
-                            setState(() {
-                              val = we;
-                            });
-                          }, child: Container(
-                              color: Colors.white,
-                              height: 100,
-                              width: 970,
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text("abc,house,\n"
-                                    "elamakkara,po,682006,\n"
-                                    "ernakulam,kerala"),
+                            ],
+                          ),
+                          child:RadioListTile<String>(
+                            value: snap.id,
+                            groupValue: unselectedAddressId,
+                            onChanged: (value) {
+                              setState(() {
+                                unselectedAddressId = value;
+                              });
+                            },
+                            title: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(snap['House Name'] ?? ''),
+                                Text(snap['city'] ?? ''),
+                                Text(snap['Disctrict'] ?? ''),
+                                Text(snap['state'] ?? ''),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey,
+                                blurRadius: 1.8,
+                                spreadRadius: 1.5,
+                                blurStyle: BlurStyle.normal,
                               )
-                          )),
+                            ],
+                          ),
+                          child: RadioListTile<String>(
+                            value: snap.id,
+                            groupValue: selectedAddressId,
+                            onChanged: (value) {
+                              setState(() {
+                                selectedAddressId = value;
+                              });
+                            },
+                            title: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(snap['House Name'] ?? ''),
+                                Text(snap['city'] ?? ''),
+                                Text(snap['Disctrict'] ?? ''),
+                                Text(snap['state'] ?? ''),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         crossAxisAlignment: CrossAxisAlignment.end,
@@ -111,20 +233,22 @@ class _CustomedState extends State<Customed> {
                                     color: Colors.black
                                 ),),
                                 onPressed: () {
-                                  Navigator.push(context,
-                                      MaterialPageRoute(builder: (context) {
-                                        return Address();
-                                      }));
-                                }),
+                                   Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => Address()),
+                                  );
+                                  setState(() {});
+                                }
+                                ),
                           )
                         ],
                       ),
 
 
                       Container(
-                        height: 350,
+                        height: 450,
                         width: 600,
-                        color: Colors.white,
+                        color: Colors.grey.shade200,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +257,7 @@ class _CustomedState extends State<Customed> {
                               padding: const EdgeInsets.all(8.0),
                               child: Container(
                                 width: 150,
-                                height: 50,
+                                height: 40,
                                 child: Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Text("product details", style: TextStyle(
@@ -146,16 +270,40 @@ class _CustomedState extends State<Customed> {
                               padding: const EdgeInsets.all(8.0),
                               child: Container(
                                 width: 300,
-                                height: 100,
+                                height: 230,
+                                 //color: Colors.blueGrey,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
 
+                                    Container(
+                                      width: 100,
+                                      height: 80,
+                                    //   color: Colors.red,
+                                       decoration: BoxDecoration(
+                                      image: DecorationImage(image: NetworkImage(img[0].toString()))
+                                       ),
+                                    ),
 
-                                child: Text("JBL Flip 6,\n"
-                                    "Delivery on Dec - 6,\n"
-                                    "quantity = 1nos,\n"
-                                    "Rs = 7999/-",
-                                  style: TextStyle(
-                                      color: Colors.black
-                                  ),),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                        child: Text(nme),
+                                    ),
+                               Padding(
+                                 padding: const EdgeInsets.all(8.0),
+                                 child: Text("NOS"),
+                               ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(productPrice.toString()),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(expectedDeliveryDate.toString()),
+                                    )
+                                  ],
+                                ),
                               ),
                             ),
                             Padding(
@@ -170,73 +318,71 @@ class _CustomedState extends State<Customed> {
                                   ),),
                               ),
                             ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Container(
-                                    height: 40,
-                                    width: 150,
-                                    child: MaterialButton(
-                                        color: Colors.blue.shade200,
-                                        child: Text("cash on delivery",
-                                          style: TextStyle(
-                                              color: Colors.black
-                                          ),),
-                                        onPressed: () {
 
-                                        }),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Container(
-                                    height: 40,
-                                    width: 120,
-                                    child: MaterialButton(
-                                        color: Colors.blue.shade200,
-                                        child: Text("Rasser pay",
-                                          style: TextStyle(
-                                              color: Colors.black
-                                          ),),
-                                        onPressed: () {
+                               Padding(
+                                 padding: const EdgeInsets.all(8.0),
+                                 child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Container(
+                                        height: 40,
+                                        width: 150,
+                                        child: MaterialButton(
+                                            color: Colors.blue.shade200,
+                                            child: Center(
+                                              child: Text("cash on delivery",
+                                                style: TextStyle(
+                                                    color: Colors.black
+                                                ),),
+                                            ),
+                                            onPressed: () {
 
-                                        }),
-                                  ),
-                                )
-                              ],
-                            ),
+                                              setState(() {
+                                                selectedPayment = "Cash on delivery";
+                                                totalPrice = productPrice + codCharge;
+                                              });
+
+
+                                            }),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Container(
+                                        height: 40,
+                                        width: 120,
+                                        child: MaterialButton(
+                                            color: Colors.blue.shade200,
+                                            child: Text("Razorpay",
+                                              style: TextStyle(
+                                                  color: Colors.black
+                                              ),),
+                                            onPressed: () {
+                                              setState(() {
+                                                checkOut(productPrice);
+
+                                              });
+                                              FirebaseFirestore.instance.collection("Oders").add({
+
+                                              });
+
+                                            }),
+                                      ),
+                                    )
+                                  ],
+                                                               ),
+                               ),
+
 
 
                           ],
                         ),
 
                       ),
-                      Container(
-                        height: 40,
-                        width: 300,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text("Bill Summary",
-                            style: TextStyle(
-                                color: Colors.black
-                            ),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        height: 100,
-                        width: 250,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text("product price = 7999,\n"
-                              "GST = 18/-,\n"
-                              "Delivery charge = 20,\n"
-                              "Total Amount = 8137/-"),
-                        ),
-                      ),
+
                       Container(
                         width: 50,
                         height: 50,
@@ -246,12 +392,47 @@ class _CustomedState extends State<Customed> {
                               color: Colors.black,
 
                             ),),
-                            onPressed: () {
-                              Navigator.push(
-                                  context, MaterialPageRoute(builder: (context) {
-                                return Oderss();
-                              }));
-                            }),
+                            onPressed: () async {
+                              if (selectedAddressId == null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text("Select address")),
+                                );
+                                return;
+                              }
+
+                              if (selectedPayment.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text("Select payment method")),
+                                );
+                                return;
+                              }
+
+                              // Get selected address data
+                              final addressDoc = await FirebaseFirestore.instance
+                                  .collection("Address")
+                                  .doc(selectedAddressId)
+                                  .get();
+
+                              final uid = FirebaseAuth.instance.currentUser!.uid;
+                              await FirebaseFirestore.instance.collection("Oders").add({
+                                "uid": uid,
+                                "Name": nme,
+                                "price": productPrice,
+                                "totalAmount": totalPrice,
+                                "paymentMethod": selectedPayment,
+                                "orderDate": Timestamp.now(),
+                                "expectedDelivery": expectedDeliveryDate, //  ADDRESS STORED
+                                "address": addressDoc.data(),
+                                "status": "Placed",
+                                "Image" : img,
+                              });
+
+                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Success()),
+                              );
+                            }
+
+
+                        ),
                       )
 
 
@@ -266,3 +447,4 @@ class _CustomedState extends State<Customed> {
     );
   }
 }
+

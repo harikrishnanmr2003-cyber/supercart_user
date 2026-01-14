@@ -1,7 +1,4 @@
-
 import 'package:final_project/Home_pages/home_products.dart';
-import 'package:final_project/Home_pages/my%20cart.dart';
-import 'package:final_project/notifications.dart';
 import 'package:final_project/Home_pages/oders_page.dart';
 import 'package:final_project/Home_pages/searchbar.dart';
 import 'package:final_project/Home_pages/user.dart';
@@ -21,7 +18,7 @@ class _HomState extends State<Hom> {
   int selectesd = 0;
   List page = [
     HomeProduct(),
-    Searchh(),
+    Search(),
     Oderss(),
     Userr()
 

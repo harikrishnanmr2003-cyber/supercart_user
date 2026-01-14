@@ -55,25 +55,30 @@ class _SignnState extends State<Signn> {
     }
   }
 
+  bool ObscureText = true;
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
         child: Container(
-          width: 300,
+          width: 500,
           height: 500,
-          color: Colors.grey.shade400,
+          color: Colors.grey.shade200,
 
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Center(
-                child: CircleAvatar(
-                  backgroundImage: NetworkImage("data:image/png;base64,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"),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: CircleAvatar(
+                    backgroundImage: NetworkImage("data:image/png;base64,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"),
 
 
+                  ),
                 ),
               ),
               Center(
@@ -110,19 +115,35 @@ class _SignnState extends State<Signn> {
                   ),
                   Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: Container(
-                      //color: Colors.blueGrey.shade800,
-                      width: 200,
+                    child: Card(
+                      elevation: 15,
+                      shadowColor: Colors.black,
+                      child: Container(
+                        //color: Colors.blueGrey.shade800,
+                        width: 300,
 
-                      decoration: BoxDecoration(
-                          color: Colors.blueGrey.shade200,
-                          borderRadius: BorderRadius.only(topRight: Radius.circular(10),bottomRight: Radius.circular(10))
-                      ),
-                      child: TextField(
-                        controller:  user,
-                        decoration: InputDecoration(
-                            hintText: "Username"
+                        decoration: BoxDecoration(
+                            color: Colors.grey.shade200,
+                            borderRadius: BorderRadius.only(topRight: Radius.circular(10),bottomRight: Radius.circular(10))
                         ),
+                         child:TextField(
+                           controller: user,
+                           obscureText: ObscureText,
+                           decoration: InputDecoration(
+                             labelText: "Enter your username",
+                             suffixIcon: IconButton(onPressed: (){
+                               setState(() {
+                                 ObscureText =! ObscureText;
+                               });
+
+                             }, icon: ObscureText?Icon(Icons.visibility_off):
+                             Icon(Icons.visibility)
+                             ) ,
+
+                           ),
+                         ) //TextField(
+
+
                       ),
                     ),
                   )
@@ -146,19 +167,32 @@ class _SignnState extends State<Signn> {
                   ),
                   Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: Container(
-                      //color: Colors.blueGrey.shade800,
-                      width: 200,
+                    child: Card(
+                      elevation: 15,
+                      shadowColor: Colors.black,
+                      child: Container(
+                        //color: Colors.blueGrey.shade800,
+                        width: 300,
 
-                      decoration: BoxDecoration(
-                          color: Colors.blueGrey.shade200,
-                          borderRadius: BorderRadius.only(topRight: Radius.circular(10),bottomRight: Radius.circular(10))
-                      ),
-                      child: TextField(
-                        controller: code,
-                        decoration: InputDecoration(
-                            hintText: "Password"
+                        decoration: BoxDecoration(
+                            color: Colors.grey.shade200,
+                            borderRadius: BorderRadius.only(topRight: Radius.circular(10),bottomRight: Radius.circular(10))
                         ),
+                         child: TextField(
+                           controller: code,
+                           obscureText: ObscureText,
+                           decoration: InputDecoration(
+                             labelText: "Enter your password",
+                             suffixIcon:IconButton(onPressed: (){
+                               setState(() {
+                                 ObscureText =! ObscureText;
+
+                               });
+                             }, icon: ObscureText?Icon(Icons.visibility_off):
+                             Icon(Icons.visibility)) ,
+
+                           ),
+                         )
                       ),
                     ),
                   )
@@ -167,7 +201,7 @@ class _SignnState extends State<Signn> {
 
               Container(
                 height: 50,
-                width: 300,
+                width: 400,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -175,17 +209,19 @@ class _SignnState extends State<Signn> {
 
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: MaterialButton(
-                          color: Colors.blueGrey.shade200,
-                          child: Text("Google Sign in ",
-                            style: TextStyle(
-                                color: Colors.black
-                            ),),
-                          onPressed: (){
-                            setState(() {
-                              googlesign();
-                            });
-                          }),
+                      child: Center(
+                        child: MaterialButton(
+                            color: Colors.grey.shade200,
+                            child: Text("Google Sign in ",
+                              style: TextStyle(
+                                  color: Colors.black
+                              ),),
+                            onPressed: (){
+                              setState(() {
+                                googlesign();
+                              });
+                            }),
+                      ),
                     ),
 
 
@@ -193,7 +229,7 @@ class _SignnState extends State<Signn> {
                       padding: const EdgeInsets.all(8.0),
                       child: Center(
                         child: MaterialButton(
-                            color: Colors.blueGrey.shade200,
+                            color: Colors.grey.shade200,
                             child: Text("Sign Up",
                               style: TextStyle(
                                   color: Colors.black

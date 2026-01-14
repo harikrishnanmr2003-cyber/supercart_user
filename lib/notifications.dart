@@ -18,10 +18,15 @@ class _NotyficationState extends State<Notyfication> {
           color: Colors.black
         ),),
       ),
-      body:
-      ListTile(
+      body: Container(
+        width: 200,
+        height: 200,
+         decoration: BoxDecoration(
+           image: DecorationImage(image: NetworkImage("https://firebasestorage.googleapis.com/v0/b/my-radio-e395b.firebasestorage.app/o/images%2F1765871969485064?alt=media&token=fda0ea31-2ec1-4c40-b4ca-743939335530"),
+          fit: BoxFit.fill)
+         ),
+      )
 
-      ),
       
     );
   }
