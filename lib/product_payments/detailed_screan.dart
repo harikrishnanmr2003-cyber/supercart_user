@@ -44,6 +44,8 @@ class _DetailsState extends State<Details> {
     expectedDeliveryDate = orderDate.add(const Duration(days: 7));
   }
 
+  int quantity = 1;
+
 
 
 
@@ -242,27 +244,40 @@ class _DetailsState extends State<Details> {
                       //
                       // ),
 
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.start,
-                      //   crossAxisAlignment: CrossAxisAlignment.start,
-                      //   children: [
-                      //     Padding(
-                      //       padding: const EdgeInsets.all(8.0),
-                      //       child: Icon(Icons.add,
-                      //       color: Colors.black,),
-                      //     ),
-                      //     Container(
-                      //       height: 50,
-                      //       width: 50,
-                      //       child: Text("count"),
-                      //     ),
-                      //     Icon(Icons.minimize,
-                      //     color: Colors.black,
-                      //     )
-                      //
-                      //
-                      //   ],
-                      // ),
+                      Row(
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.remove),
+                            onPressed: () {
+                              if (quantity > 1) {
+                                setState(() {
+                                  quantity--;
+                                });
+                              }
+                            },
+                          ),
+
+                          Text(
+                            quantity.toString(),
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+
+                          IconButton(
+                            icon: const Icon(Icons.add),
+                            onPressed: () {
+                              setState(() {
+                                quantity++;
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+
+
+
                       if (hasSize)
                         Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -485,30 +500,23 @@ class _DetailsState extends State<Details> {
                               height: 50,
                               width: 200,
                               child: MaterialButton(
-                                  color: Colors.yellow,
-                                  child: Text("Buy Now",style: TextStyle(
-                                      color: Colors.black
-                                  ),),
+                                color: Colors.yellow,
+                                onPressed: (hasSize && SelectedSize == null)
+                                    ? null
+                                    : () {
+                                  Navigator.pushNamed(context, "buy", arguments: {
+                                    "productId": productId,
+                                    "Name": namee,
+                                    "Image": frame,
+                                    "price": rate,
+                                    "expectedDeliveryDate": expectedDeliveryDate,
+                                    "quantity": quantity,
+                                    "size": SelectedSize,
+                                  });
+                                },
+                                child: const Text("Buy Now"),
+                              )
 
-
-                                  onPressed: (){
-                                    Navigator.pushNamed(context, "buy",
-
-                                        arguments: {
-
-                                          "Name" : args["Name"],
-                                          "Image" : args["Image"],
-                                          "price" : args["price"],
-                                          "id" : args["id"],
-                                          "expectedDeliveryDate": expectedDeliveryDate,
-
-
-
-                                        }
-                                    );
-
-
-                                  }),
                             ),
                           )
                         ],

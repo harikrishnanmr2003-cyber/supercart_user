@@ -213,7 +213,7 @@ class _MyAppState extends State<MyApp> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Card(
-                      elevation: 15,
+                      elevation: 10,
                       shadowColor: Colors.black,
                       child: Container(
                        // color: Colors.blueGrey.shade800,
@@ -265,7 +265,7 @@ class _MyAppState extends State<MyApp> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Card(
-                      elevation: 15,
+                      elevation: 10,
                       shadowColor: Colors.black,
                       child: Container(
                         //color: Colors.blueGrey.shade800,
@@ -371,7 +371,7 @@ class _MyAppState extends State<MyApp> {
                                     ),
                                     title: Text("What should we call you ?"),
                                     content: Card(
-                                      elevation: 15,
+                                      elevation: 10,
                                       shadowColor: Colors.black,
                                       child: Container(
                                         //color: Colors.blueGrey.shade800,

@@ -1,13 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:final_project/Home_pages/oders_page.dart';
 import 'package:final_project/oder_success.dart';
 import 'package:final_project/product_payments/edit_address.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
-import '../oder_data.dart';
+
 
 
 
@@ -74,7 +72,7 @@ class _CustomedState extends State<Customed> {
 
   int productPrice = 0;   // base price
   int codCharge = 30;
-  int totalPrice = 0;
+
 
   String selectedPayment = ""; // "COD"
 
@@ -100,17 +98,27 @@ class _CustomedState extends State<Customed> {
   var img = fund["Image"];
   var nme = fund["Name"];
   var rte = fund["price"];
+    int quantity = fund["quantity"];
   DateTime expectedDeliveryDate = fund["expectedDeliveryDate"];
     String productId = fund["productId"];
     productPrice = rte is int
         ? rte
         : int.parse(rte.toString());
 
-    totalPrice = productPrice;
+    int unitPrice = int.parse(
+        rte.toString().replaceAll(RegExp(r'[^0-9]'), '')
+    );
+
+    int totalPrice = productPrice * quantity;
+    int finalprice = totalPrice;
 
 
 
-   final last = Provider.of<Oderprovider>(context);
+
+
+
+
+
 
     return Scaffold(
       //backgroundColor: Colors.grey.shade100,
@@ -290,17 +298,16 @@ class _CustomedState extends State<Customed> {
                                       padding: const EdgeInsets.all(8.0),
                                         child: Text(nme),
                                     ),
-                               Padding(
-                                 padding: const EdgeInsets.all(8.0),
-                                 child: Text("NOS"),
-                               ),
+                                    Text("Price per item : Rs $unitPrice"),
+                                    Text("Quantity : $quantity"),
+                                    Text("Total Amount : Rs $totalPrice"),
+
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text(productPrice.toString()),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Text(expectedDeliveryDate.toString()),
+                                      child: Text("Expected Delivery date : $expectedDeliveryDate",
+                                      style: TextStyle(
+                                        color: Colors.green
+                                      ),),
                                     )
                                   ],
                                 ),
@@ -342,7 +349,7 @@ class _CustomedState extends State<Customed> {
 
                                               setState(() {
                                                 selectedPayment = "Cash on delivery";
-                                                totalPrice = productPrice + codCharge;
+                                                finalprice = totalPrice + codCharge;
                                               });
 
 
@@ -417,14 +424,16 @@ class _CustomedState extends State<Customed> {
                               await FirebaseFirestore.instance.collection("Oders").add({
                                 "uid": uid,
                                 "Name": nme,
-                                "price": productPrice,
-                                "totalAmount": totalPrice,
+                                "price": totalPrice,
+                                "totalAmount": finalprice,
                                 "paymentMethod": selectedPayment,
                                 "orderDate": Timestamp.now(),
                                 "expectedDelivery": expectedDeliveryDate, //  ADDRESS STORED
                                 "address": addressDoc.data(),
                                 "status": "Placed",
                                 "Image" : img,
+                                "productId": productId,
+
                               });
 
                               Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Success()),

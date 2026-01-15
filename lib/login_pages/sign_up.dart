@@ -116,7 +116,7 @@ class _SignnState extends State<Signn> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Card(
-                      elevation: 15,
+                      elevation: 10,
                       shadowColor: Colors.black,
                       child: Container(
                         //color: Colors.blueGrey.shade800,
@@ -168,7 +168,7 @@ class _SignnState extends State<Signn> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Card(
-                      elevation: 15,
+                      elevation: 10,
                       shadowColor: Colors.black,
                       child: Container(
                         //color: Colors.blueGrey.shade800,

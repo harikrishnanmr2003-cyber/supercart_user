@@ -70,6 +70,7 @@ class _TrackState extends State<Track> {
               if (snapshot.hasData) {
                 final data = snapshot.data!;
                 final status = data["status"];
+                final address = data["address"] as Map<String, dynamic>;
                 Timestamp ts = data["expectedDelivery"];
                 DateTime date = ts.toDate();
                 String formattedDate =
@@ -87,15 +88,9 @@ class _TrackState extends State<Track> {
                     Container(
                       width: 200,
                       height: 60,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                        data["Image"][0].toString(),
-
-                          style: TextStyle(
-                              color: Colors.black
-                          ),),
-                      ),
+                     decoration: BoxDecoration(
+                       image: DecorationImage(image: NetworkImage(data["Image"][0]))
+                     ),
                     ),
                     Padding( //product name
                       padding: const EdgeInsets.all(8.0),
@@ -109,10 +104,13 @@ class _TrackState extends State<Track> {
                       height: 100,
                       child: Padding( // address
                         padding: const EdgeInsets.all(8.0),
-                        child: Text(data["address"],
-                          style: TextStyle(
-                              color: Colors.black
-                          ),),
+                        child: Text(
+                          "${address["House Name"]}, "
+                              "${address["city"]}, "
+                              "${address["Disctrict"]}, "
+                              "${address["state"]}",
+                          style: TextStyle(color: Colors.black),
+                        ),
                       ),
                     ),
 
@@ -266,10 +264,8 @@ class _TrackState extends State<Track> {
                             //  color: Colors.red,
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text(data["price"], // price
-                                style: TextStyle(
-                                    color: Colors.black
-                                ),),
+                              child: Text(data["price"].toString()),
+
                             ),
                           ),
                         )
