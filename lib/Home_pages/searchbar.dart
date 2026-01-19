@@ -60,7 +60,7 @@ class _SearchState extends State<Search> {
                   }else if (snapshot.hasData) {
                     availableCategories = snapshot.data!.docs;
                     return GridView.builder(
-                      scrollDirection: Axis.horizontal,
+                      scrollDirection: Axis.vertical,
                       itemCount: filteredCategories.length,
                       shrinkWrap: true,
                       itemBuilder: (BuildContext context, int index) {
@@ -94,7 +94,7 @@ class _SearchState extends State<Search> {
                                   borderRadius: BorderRadius.circular(25),
                                   color: Colors.white70,
                                 ),
-                                height: 100,
+                                height: 150,
                                 width: 100,
                                 child: Column(
                                   children: [

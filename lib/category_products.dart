@@ -25,17 +25,7 @@ class _CategoryProductsState extends State<CategoryProducts> {
   TextEditingController rate = TextEditingController();
   TextEditingController img = TextEditingController();
 
-  List<String> wishProductIds = [];
 
-  bool isInWish(String productId) {
-    return wishProductIds.contains(productId);
-  }
-
-  List<String>CartProductIds = [];
-
-  bool Incart(String productId){
-    return CartProductIds.contains(productId);
-  }
 
 
 
@@ -44,164 +34,177 @@ class _CategoryProductsState extends State<CategoryProducts> {
 
     final provider = Provider.of<CartWishlistProvider>(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.category.toUpperCase()),
-        backgroundColor: Colors.indigo,
-      ),
-      body: StreamBuilder<QuerySnapshot>(
-        stream: FirebaseFirestore.instance
-            .collection("Products")
-            .where("catogary", isEqualTo: widget.category) //  CONDITION HERE
-            .snapshots(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CircularProgressIndicator());
-          }
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.category.toUpperCase(),
+          style: TextStyle(
+            color: Colors.white
+          ),
+          ),
+          backgroundColor: Colors.indigo,
+        ),
+        body: StreamBuilder<QuerySnapshot>(
+          stream: FirebaseFirestore.instance
+              .collection("Products")
+              .where("catogary", isEqualTo: widget.category)
+              .snapshots(),                                             // condition is checked here
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Center(child: CircularProgressIndicator());
+            }
 
-          if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-            return Center(child: Text("No products found"));
-          }
+            if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+              return Center(child: Text("No products found"));
+            }
 
-          return GridView.builder(
-            padding: EdgeInsets.all(8),
-            itemCount: snapshot.data!.docs.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              childAspectRatio: 0.7,
-            ),
-            itemBuilder: (context, index) {
-              var data = snapshot.data!.docs[index];
+            return GridView.builder(
+              padding: EdgeInsets.all(8),
+              itemCount: snapshot.data!.docs.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                childAspectRatio: 0.7,
+              ),
+              itemBuilder: (context, index) {
+                var data = snapshot.data!.docs[index];
 
-              return InkWell(
-                onTap: () {
-                  Navigator.pushNamed(context, "items",
-                      arguments: {
-                        "Image": data["Image"],
-                        "Name": data["Name"],
-                        "price": data["price"],
-                        "discription": data["discription"],
-                        "Size": data["Size"],
-                           "Stock" : data["Stock"],
-                        "catogary": data["catogary"],
-                        "id": data.id,
-                        "hasSize": data["hasSize"],
-                        "productId": product.id,
-                        //"count" : snap["count"]
-                      }
-                  );
-                },
-                child: Card(
-                    child: Expanded(
-                      child: Column(
-                        children: [
-                          Stack(
-                            children: [
-                             Center(
-                               child: Container(
-                                 height: 300,
-                                 width: 200,
-                                 child: Image.network(
-                                   data["Image"][0],
-                                   fit: BoxFit.cover,
+                return InkWell(
+                  onTap: () {
+                    Navigator.pushNamed(context, "items",
+                        arguments: {
+                          "Image": data["Image"],
+                          "Name": data["Name"],
+                          "price": data["price"],
+                          "discription": data["discription"],
+                          "Size": data["Size"],
+                             "Stock" : data["Stock"],
+                          "catogary": data["catogary"],
+                          "id": data.id,
+                          "hasSize": data["hasSize"],
+                          "productId": data.id,
+                          //"count" : snap["count"]
+                        }
+                    );
+                  },
+                  child: Card(
+                      child: Expanded(
+                        child: Column(
+                          children: [
+                            Stack(
+                              children: [
+                               Center(
+                                 child: Container(
+                                   height: 300,
+                                   width: 200,
+                                   child: Image.network(
+                                     data["Image"][0],
+                                     fit: BoxFit.cover,
+                                   ),
                                  ),
                                ),
-                             ),
-                              Align(
-                                alignment: Alignment.topRight,
-                                child:  CircleAvatar(
-                                  backgroundColor: Colors.white,
-                                  child: IconButton(onPressed: () {
+                                Align(
+                                  alignment: Alignment.topRight,
+                                  child:  CircleAvatar(
+                                    backgroundColor: Colors.white,
+                                    child: IconButton(onPressed: () {
 
-                                    final user = FirebaseAuth.instance.currentUser;
+                                      final user = FirebaseAuth.instance.currentUser;
 
-                                    if (user == null) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text("Please login first")),
-                                      );
-                                      return;
+                                      if (user == null) {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          SnackBar(content: Text("Please login first")),
+                                        );
+                                        return;
+                                      }
+
+
+
+
+                                      final String uid = user.uid;
+
+                                      if (!provider.isInWish(data.id)) {
+                                        FirebaseFirestore.instance.collection(
+                                            "Wishlist").add({
+                                          "Name": data["Name"],
+                                          "Image": data["Image"][0],
+                                          "price": data["price"],
+                                          "productId": data.id,
+                                          "userId": uid,
+                                        });
+
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => Wishh()),
+                                        );
+                                      }
+
+
+
+
+
                                     }
-
-                                    final String uid = user.uid;
-
-                                    if (!provider.isInWish(data.id)) {
-                                      FirebaseFirestore.instance.collection(
-                                          "Wishlist").add({
-                                        "Name": data["Name"],
-                                        "Image": data["Image"][0],
-                                        "price": data["price"],
-                                        "productId": data.id,
-                                        "userId": uid,
-                                      });
-
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => Wishh()),
-                                      );
-                                    }
-
-                                  }
-                                      , icon: Icon(Icons.favorite,
-                                        color: provider.isInWish(data.id) ? Colors.red : Colors.grey,
-                                      )
+                                        , icon: Icon(Icons.favorite,
+                                          color: provider.isInWish(data.id) ? Colors.red : Colors.grey,
+                                        )
+                                    ),
                                   ),
-                                ),
-                              )
-                                      ],
-                          ),
-                          Text(data["Name"]),
-                          Text("₹${data["price"]}"),
-                          MaterialButton(
-                            color: provider.isInCart(data.id) ? Colors.green : Colors.yellow,
-                              child: Text( provider.isInCart(data.id) ? "Added" : "Add to Cart",
-                              style: TextStyle(
-                                color: Colors.black
-                              ),),
+                                )
+                                        ],
+                            ),
+                            Text(data["Name"]),
+                            Text("₹${data["price"]}"),
+                            MaterialButton(
+                              color: provider.isInCart(data.id) ? Colors.green : Colors.yellow,
+                                child: Text( provider.isInCart(data.id) ? "Added" : "Add to Cart",
+                                style: TextStyle(
+                                  color: Colors.black
+                                ),),
 
-                              onPressed: () {
-                                final user = FirebaseAuth.instance.currentUser;
+                                onPressed: () {
+                                  final user = FirebaseAuth.instance.currentUser;
 
-                                if (user == null) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text("Please login first")),
-                                  );
-                                  return;
-                                }
-
-                                final String uid = user.uid;
-
-                                if (!provider.isInCart(data.id)) {
-                                  FirebaseFirestore.instance.collection("Cart")
-                                      .add({
-                                    "Name": data["Name"],
-                                    "Image": data["Image"][0],
-                                    "price": data["price"],
-                                    "productId": data.id,
-                                    "userId": uid,
+                                  if (user == null) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(content: Text("Please login first")),
+                                    );
+                                    return;
                                   }
-                                  );
+
+                                  final String uid = user.uid;
+
+                                  if (!provider.isInCart(data.id)) {
+                                    FirebaseFirestore.instance.collection("Cart")
+                                        .add({
+                                      "Name": data["Name"],
+                                      "Image": data["Image"][0],
+                                      "price": data["price"],
+                                      "productId": data.id,
+                                      "userId": uid,
+                                    }
+                                    );
 
 
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => Carts()),
-                                  );
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => Carts()),
+                                    );
+                                  }
+
                                 }
 
-                              }
-
-                          )
-                        ],
+                            )
+                          ],
+                        ),
                       ),
-                    ),
 
-                ),
-              );
-            },
-          );
-        },
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }

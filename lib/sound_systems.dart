@@ -14,45 +14,14 @@ class _SoundState extends State<Sound> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          bottom: TabBar(
-              indicatorColor: Colors.indigo,
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerColor: Colors.amberAccent,
-              labelColor: Colors.red,
-              unselectedLabelColor: Colors.blueAccent.shade200,
-
-
-              tabs: [
-            Tab(
-              child: Text("blutooth speaker"),
-            ),
-                Tab(
-                  child: Text("home theatres"),
-                ),
-                Tab(
-                  child: Text("Tower speakers"),
-                ),
-
-
-          ]),
+        body: Container(
+          height: 300,
+          width: 200,
+          child: Column(
+            mainAxisAlignment: ,
+          ),
         ),
-        body: TabBarView(children: [
-         Blue(),
-          Blue(),
-          Blue()
-          // Container(
-          //   width: 100,
-          //   height: 100,
-          //   color: Colors.green,
-          // ),
-          // Container(
-          //   width: 100,
-          //   height: 100,
-          //   color: Colors.red,
-          // )
-        ]),
+
       ),
     );
   }

@@ -22,7 +22,15 @@ class _CartsState extends State<Carts> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text("My Cart")),
+      appBar: AppBar(
+          backgroundColor: Colors.indigo,
+
+
+          title: Text("My Cart",
+          style: TextStyle(
+            color: Colors.white
+          ),
+          )),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
             .collection("Cart")

@@ -46,17 +46,20 @@ class _ForgottState extends State<Forgott> {
 
       body: Center(
         child: Container(
-          height: 500,
-          width: 300,
-          color: Colors.amber.shade200,
+          height: 700,
+          width: 400,
+          color: Colors.grey.shade200,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Center(
-                child: Icon(Icons.key,
-                  color: Colors.blueAccent.shade700,
-                size: 30,),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Icon(Icons.key,
+                    color: Colors.blueAccent.shade700,
+                  ),
+                ),
               ),
               Center(
                 child: Container(
@@ -90,16 +93,20 @@ class _ForgottState extends State<Forgott> {
                  Center(
                    child: Padding(
                      padding: const EdgeInsets.all(8.0),
-                     child: Container(
-                         width: 200,
-                         height: 50,
-                         color: Colors.white,
-                         child: TextField(
-                           controller: num,
-                           decoration: InputDecoration(
-                               hintText: "enter your phone number"
-                           ),
-                         )
+                     child: Card(
+                       elevation: 10,
+                       shadowColor: Colors.black,
+                       child: Container(
+                           width: 300,
+                           height: 50,
+                           color: Colors.grey.shade200,
+                           child: TextField(
+                             controller: num,
+                             decoration: InputDecoration(
+                                 hintText: "enter your phone number"
+                             ),
+                           )
+                       ),
                      ),
                    ),
                  ),

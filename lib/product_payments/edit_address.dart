@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:final_project/product_payments/customer_detail.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class Address extends StatefulWidget {
@@ -18,15 +19,21 @@ class _AddressState extends State<Address> {
   TextEditingController dist = TextEditingController();
   TextEditingController stte = TextEditingController();
 
-Future Addadres()async{
-  final Data = {
-    "House Name" : housenaam.text,
-    "city" : citi.text,
-    "Disctrict" : dist.text,
-    "state" : stte.text
-  };
-  await adres.add(Data);
-}
+  Future<void> Addadres() async {
+    final uid = FirebaseAuth.instance.currentUser!.uid;
+
+    final data = {
+      "uid": uid,
+      "House Name": housenaam.text.trim(),
+      "city": citi.text.trim(),
+      "Disctrict": dist.text.trim(),
+      "state": stte.text.trim(),
+
+    };
+
+    await adres.add(data);
+  }
+
 
 
 
@@ -201,15 +208,16 @@ Future Addadres()async{
                     style: TextStyle(
                       color: Colors.black
                     ),),
-                    onPressed: (){
-                    setState(() {
-                      Addadres();
-                    });
-                    Navigator.push(context, MaterialPageRoute(builder: (context){
-                      return Customed();
-                    }));
+                    onPressed: () async {
+                      await Addadres();
 
-                }),
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => Customed()),
+                      );
+                    }
+
+                ),
               ],
             )
 

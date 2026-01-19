@@ -17,7 +17,7 @@ class _HometheatreState extends State<Hometheatre> {
           scrollDirection: Axis.vertical,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
 
-            crossAxisCount: 4,
+            crossAxisCount: 2,
             crossAxisSpacing: 10,
             mainAxisExtent: 260,
             mainAxisSpacing: 10,
@@ -117,6 +117,38 @@ class _HometheatreState extends State<Hometheatre> {
                               child: InkWell(
                                 onTap: (){
 
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return AlertDialog(
+                                        title: Text("Update Stock"),
+                                        content: TextField(
+
+                                          keyboardType: TextInputType.number,
+                                          decoration: InputDecoration(
+                                            labelText: "Enter Stock",
+                                            border: OutlineInputBorder(),
+                                          ),
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () {
+
+                                            },
+                                            child: Text("Cancel"),
+                                          ),
+                                          ElevatedButton(
+                                            onPressed: () async {
+
+                                            },
+                                            child: Text("Update"),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
+
+
                                 },
                                 child: Container(
                                   color: Colors.yellow,
@@ -130,7 +162,47 @@ class _HometheatreState extends State<Hometheatre> {
                                   ),
                                 ),
                               ),
-                            )
+                            ),
+
+
+                            // Row(
+                            //   children: [
+                            //     IconButton(
+                            //       icon: const Icon(Icons.remove),
+                            //       onPressed: () {
+                            //         if (quantity > 1) {
+                            //           setState(() {
+                            //             quantity--;
+                            //           });
+                            //         }
+                            //       },
+                            //     ),
+                            //
+                            //     Text(
+                            //       quantity.toString(),
+                            //       style: const TextStyle(
+                            //         fontSize: 18,
+                            //         fontWeight: FontWeight.bold,
+                            //       ),
+                            //     ),
+                            //
+                            //     IconButton(
+                            //       icon: const Icon(Icons.add),
+                            //       onPressed: () {
+                            //         setState(() {
+                            //           quantity++;
+                            //         });
+                            //       },
+                            //     ),
+                            //   ],
+                            // ),
+
+
+
+
+
+
+
 
 
                           ],

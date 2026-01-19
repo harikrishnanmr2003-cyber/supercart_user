@@ -19,11 +19,6 @@ class _DetailsState extends State<Details> {
   final CollectionReference product = FirebaseFirestore.instance.collection("Products");
 
 
-
-
-
-
-
   String? SelectedSize ;
   List<String> Size = [
 
@@ -68,9 +63,14 @@ class _DetailsState extends State<Details> {
     print("Images received: $frame");
     print("Image count: ${frame.length}");
 
+    int stock = int.parse(args["Stock"].toString());
+
+
     //  var stocck = args["Stock"];
     //
     // bool IsOutOfStock = stocck <=0;
+
+
 
 
 
@@ -283,7 +283,7 @@ class _DetailsState extends State<Details> {
                           padding: const EdgeInsets.all(8.0),
                           child: Container(
                             width: 200,
-                            height: 100,
+                            height: 50,
                             child: DropdownButtonFormField<String>(
                               decoration: const InputDecoration(
                                 labelText: "Select Size",
@@ -305,6 +305,31 @@ class _DetailsState extends State<Details> {
                           ),
                         ),
 
+                      if (stock > 0 && stock < 15)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: Text(
+                            "⚠ Only few stocks left!",
+                            style: TextStyle(
+                              color: Colors.red,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      if (stock == 0)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: Text(
+                            "❌ Out of Stock",
+                            style: TextStyle(
+                              color: Colors.red,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+
+
+
 
                       Card(
                         elevation: 15,
@@ -321,120 +346,121 @@ class _DetailsState extends State<Details> {
                         ),
                       ),
 
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            height: 150,
-                            width: 110,
-                            color: Colors.grey.shade200,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                              Center(
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.access_time_sharp,color: Colors.black,),
-                                    ),
-                                  )),
-                                Center(
-                                  child: Container(
-                                    height: 60,
-                                    width: 80,
-                                    //color: Colors.yellow,
-                                    child: Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Text("Superfast\n"
-                                            "Delivery",
-                                        style: TextStyle(
-                                          color: Colors.black
-                                        ),),
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                          Container(
-                            height: 150,
-                            width: 110,
-                           color: Colors.grey.shade200,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Center(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Center(
-                                        child: Icon(
-                                          Icons.currency_rupee,color: Colors.black,),
-                                      ),
-                                    )),
-                                Center(
-                                  child: Container(
-                                    height: 60,
-                                    width: 80,
-                                    //color: Colors.yellow,
-                                    child: Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Text("Cash On\n"
-                                            "Delivery",
-                                          style: TextStyle(
-                                              color: Colors.black
-                                          ),),
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                          Container(
-                            height: 150,
-                            width: 110,
-                            color: Colors.grey.shade200,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Center(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Center(
-                                        child: Icon(
-                                          Icons.lock,color: Colors.black,),
-                                      ),
-                                    )),
-                                Center(
-                                  child: Container(
-                                    height: 70,
-                                    width: 90,
-                                    //color: Colors.yellow,
-                                    child: Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Text("SuperCart\n"
-                                            "Assurence",
-                                          style: TextStyle(
-                                              color: Colors.black
-                                          ),),
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.start,
+                      //   crossAxisAlignment: CrossAxisAlignment.start,
+                      //   children: [
+                      //     Container(
+                      //       height: 150,
+                      //       width: 110,
+                      //       color: Colors.grey.shade200,
+                      //       child: Column(
+                      //         mainAxisAlignment: MainAxisAlignment.start,
+                      //         crossAxisAlignment: CrossAxisAlignment.start,
+                      //         children: [
+                      //         Center(
+                      //             child: Padding(
+                      //               padding: const EdgeInsets.all(8.0),
+                      //               child: Center(
+                      //                 child: Icon(
+                      //                   Icons.access_time_sharp,color: Colors.black,),
+                      //               ),
+                      //             )),
+                      //           Center(
+                      //             child: Container(
+                      //               height: 60,
+                      //               width: 80,
+                      //               //color: Colors.yellow,
+                      //               child: Center(
+                      //                 child: Padding(
+                      //                   padding: const EdgeInsets.all(8.0),
+                      //                   child: Text("Superfast\n"
+                      //                       "Delivery",
+                      //                   style: TextStyle(
+                      //                     color: Colors.black
+                      //                   ),),
+                      //                 ),
+                      //               ),
+                      //             ),
+                      //           )
+                      //         ],
+                      //       ),
+                      //     ),
+                      //     Container(
+                      //       height: 150,
+                      //       width: 110,
+                      //      color: Colors.grey.shade200,
+                      //       child: Column(
+                      //         mainAxisAlignment: MainAxisAlignment.start,
+                      //         crossAxisAlignment: CrossAxisAlignment.start,
+                      //         children: [
+                      //           Center(
+                      //               child: Padding(
+                      //                 padding: const EdgeInsets.all(8.0),
+                      //                 child: Center(
+                      //                   child: Icon(
+                      //                     Icons.currency_rupee,color: Colors.black,),
+                      //                 ),
+                      //               )),
+                      //           Center(
+                      //             child: Container(
+                      //               height: 60,
+                      //               width: 80,
+                      //               //color: Colors.yellow,
+                      //               child: Center(
+                      //                 child: Padding(
+                      //                   padding: const EdgeInsets.all(8.0),
+                      //                   child: Text("Cash On\n"
+                      //                       "Delivery",
+                      //                     style: TextStyle(
+                      //                         color: Colors.black
+                      //                     ),),
+                      //                 ),
+                      //               ),
+                      //             ),
+                      //           )
+                      //         ],
+                      //       ),
+                      //     ),
+                      //
+                      //     Container(
+                      //       height: 150,
+                      //       width: 110,
+                      //       color: Colors.grey.shade200,
+                      //       child: Column(
+                      //         mainAxisAlignment: MainAxisAlignment.start,
+                      //         crossAxisAlignment: CrossAxisAlignment.start,
+                      //         children: [
+                      //           Center(
+                      //               child: Padding(
+                      //                 padding: const EdgeInsets.all(8.0),
+                      //                 child: Center(
+                      //                   child: Icon(
+                      //                     Icons.lock,color: Colors.black,),
+                      //                 ),
+                      //               )),
+                      //           Center(
+                      //             child: Container(
+                      //               height: 70,
+                      //               width: 90,
+                      //               //color: Colors.yellow,
+                      //               child: Center(
+                      //                 child: Padding(
+                      //                   padding: const EdgeInsets.all(8.0),
+                      //                   child: Text("SuperCart\n"
+                      //                       "Assurence",
+                      //                     style: TextStyle(
+                      //                         color: Colors.black
+                      //                     ),),
+                      //                 ),
+                      //               ),
+                      //             ),
+                      //           )
+                      //         ],
+                      //       ),
+                      //     )
+                      //   ],
+                      // ),
 
 
 
@@ -512,7 +538,8 @@ class _DetailsState extends State<Details> {
                                     "expectedDeliveryDate": expectedDeliveryDate,
                                     "quantity": quantity,
                                     "size": SelectedSize,
-                                  });
+                                  }
+                                  );
                                 },
                                 child: const Text("Buy Now"),
                               )

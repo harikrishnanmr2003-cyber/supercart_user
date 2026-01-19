@@ -109,350 +109,329 @@ class _CustomedState extends State<Customed> {
         rte.toString().replaceAll(RegExp(r'[^0-9]'), '')
     );
 
+
+
     int totalPrice = productPrice * quantity;
     int finalprice = totalPrice;
 
+    return SafeArea(
+      child: Scaffold(
+        //backgroundColor: Colors.grey.shade100,
+        appBar: AppBar(
+          backgroundColor: Colors.indigo.shade400,
+          title: Text("Customer Details",
+          style: TextStyle(
+            color: Colors.white
+          ),),
+        ),
+        body: StreamBuilder(
+          stream:  adres.snapshots(),
+          builder: (context, snapshot) {
+            if(snapshot.hasData) {
+              // final addresses = snapshot.data!.docs;
 
+              return ListView.builder(
+                  itemCount: 1,
+                  itemBuilder: (context, int index) {
+                    final snap = snapshot.data!.docs[index];
+                return SizedBox(
+                  height: 600,
+                  child: ListView(
+                      scrollDirection: Axis.vertical,
+                      children: [
 
+                        Container(
+                          height: 35,
+                          width: 100,
 
-
-
-
-
-
-    return Scaffold(
-      //backgroundColor: Colors.grey.shade100,
-      appBar: AppBar(
-        backgroundColor: Colors.indigo.shade400,
-        title: Text("Customer Details",
-        style: TextStyle(
-          color: Colors.white
-        ),),
-      ),
-      body: StreamBuilder(
-        stream:  adres.snapshots(),
-        builder: (context, snapshot) {
-          if(snapshot.hasData) {
-            // final addresses = snapshot.data!.docs;
-
-            return ListView.builder(
-                itemCount: 1,
-                itemBuilder: (context, int index) {
-                  final snap = snapshot.data!.docs[index];
-              return SizedBox(
-                height: 600,
-                child: ListView(
-                    scrollDirection: Axis.vertical,
-                    children: [
-
-                      Container(
-                        height: 35,
-                        width: 100,
-
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text("Address",
-                            style: TextStyle(
-                                color: Colors.black
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey,
-                                blurRadius: 1.8,
-                                spreadRadius: 1.5,
-                                blurStyle: BlurStyle.normal,
-                              )
-                            ],
-                          ),
-                          child:RadioListTile<String>(
-                            value: snap.id,
-                            groupValue: unselectedAddressId,
-                            onChanged: (value) {
-                              setState(() {
-                                unselectedAddressId = value;
-                              });
-                            },
-                            title: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(snap['House Name'] ?? ''),
-                                Text(snap['city'] ?? ''),
-                                Text(snap['Disctrict'] ?? ''),
-                                Text(snap['state'] ?? ''),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey,
-                                blurRadius: 1.8,
-                                spreadRadius: 1.5,
-                                blurStyle: BlurStyle.normal,
-                              )
-                            ],
-                          ),
-                          child: RadioListTile<String>(
-                            value: snap.id,
-                            groupValue: selectedAddressId,
-                            onChanged: (value) {
-                              setState(() {
-                                selectedAddressId = value;
-                              });
-                            },
-                            title: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(snap['House Name'] ?? ''),
-                                Text(snap['city'] ?? ''),
-                                Text(snap['Disctrict'] ?? ''),
-                                Text(snap['state'] ?? ''),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Padding(
+                          child: Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: MaterialButton(
-                                color: Colors.blue.shade200,
-                                child: Text("Add", style: TextStyle(
-                                    color: Colors.black
-                                ),),
-                                onPressed: () {
-                                   Navigator.push(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => Address()),
-                                  );
-                                  setState(() {});
-                                }
-                                ),
-                          )
-                        ],
+                            child: Text("Address",
+                              style: TextStyle(
+                                  color: Colors.black
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                      SizedBox(
+                        height: 100,
+                        child: ListView.builder(
+                            itemCount: snapshot.data!.docs.length,
+                            scrollDirection: Axis.vertical,
+                            itemBuilder: (context,int index){
+                          return  Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.grey,
+                                  blurRadius: 1.8,
+                                  spreadRadius: 1.5,
+                                  blurStyle: BlurStyle.normal,
+                                )
+                              ],
+                            ),
+                            child: RadioListTile<String>(
+                              value: snap.id,
+                              groupValue: selectedAddressId,
+                              onChanged: (value) {
+                                setState(() {
+                                  selectedAddressId = value;
+                                });
+                              },
+                              title: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(snap['House Name'] ?? ''),
+                                  Text(snap['city'] ?? ''),
+                                  Text(snap['Disctrict'] ?? ''),
+                                  Text(snap['state'] ?? ''),
+                                ],
+                              ),
+                            ),
+                          );
+                        }),
                       ),
-
-
-                      Container(
-                        height: 450,
-                        width: 600,
-                        color: Colors.grey.shade200,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Container(
-                                width: 150,
-                                height: 40,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text("product details", style: TextStyle(
+                              child: MaterialButton(
+                                  color: Colors.blue.shade200,
+                                  child: Text("Add", style: TextStyle(
                                       color: Colors.black
                                   ),),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Container(
-                                width: 300,
-                                height: 230,
-                                 //color: Colors.blueGrey,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-
-                                    Container(
-                                      width: 100,
-                                      height: 80,
-                                    //   color: Colors.red,
-                                       decoration: BoxDecoration(
-                                      image: DecorationImage(image: NetworkImage(img[0].toString()))
-                                       ),
-                                    ),
-
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                        child: Text(nme),
-                                    ),
-                                    Text("Price per item : Rs $unitPrice"),
-                                    Text("Quantity : $quantity"),
-                                    Text("Total Amount : Rs $totalPrice"),
-
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Text("Expected Delivery date : $expectedDeliveryDate",
-                                      style: TextStyle(
-                                        color: Colors.green
-                                      ),),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Container(
-                                width: 150,
-                                height: 40,
-                                child: Text("Payment Methods",
-                                  style: TextStyle(
-                                    color: Colors.black,
-
-                                  ),),
-                              ),
-                            ),
-
-                               Padding(
-                                 padding: const EdgeInsets.all(8.0),
-                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Container(
-                                        height: 40,
-                                        width: 150,
-                                        child: MaterialButton(
-                                            color: Colors.blue.shade200,
-                                            child: Center(
-                                              child: Text("cash on delivery",
-                                                style: TextStyle(
-                                                    color: Colors.black
-                                                ),),
-                                            ),
-                                            onPressed: () {
-
-                                              setState(() {
-                                                selectedPayment = "Cash on delivery";
-                                                finalprice = totalPrice + codCharge;
-                                              });
-
-
-                                            }),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Container(
-                                        height: 40,
-                                        width: 120,
-                                        child: MaterialButton(
-                                            color: Colors.blue.shade200,
-                                            child: Text("Razorpay",
-                                              style: TextStyle(
-                                                  color: Colors.black
-                                              ),),
-                                            onPressed: () {
-                                              setState(() {
-                                                checkOut(productPrice);
-
-                                              });
-                                              FirebaseFirestore.instance.collection("Oders").add({
-
-                                              });
-
-                                            }),
-                                      ),
-                                    )
-                                  ],
-                                                               ),
-                               ),
-
-
-
+                                  onPressed: () {
+                                     Navigator.push(
+                                      context,
+                                      MaterialPageRoute(builder: (context) => Address()),
+                                    );
+                                    setState(() {});
+                                  }
+                                  ),
+                            )
                           ],
                         ),
 
-                      ),
 
-                      Container(
-                        width: 50,
-                        height: 50,
-                        child: MaterialButton(
-                            color: Colors.blue.shade200,
-                            child: Text("Place Oder", style: TextStyle(
-                              color: Colors.black,
+                        Container(
+                          height: 450,
+                          width: 600,
+                          color: Colors.grey.shade200,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Container(
+                                  width: 150,
+                                  height: 40,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text("product details", style: TextStyle(
+                                        color: Colors.black
+                                    ),),
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Container(
+                                  width: 300,
+                                  height: 230,
+                                   //color: Colors.blueGrey,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
 
-                            ),),
-                            onPressed: () async {
-                              if (selectedAddressId == null) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text("Select address")),
-                                );
-                                return;
-                              }
+                                      Container(
+                                        width: 100,
+                                        height: 80,
+                                      //   color: Colors.red,
+                                         decoration: BoxDecoration(
+                                        image: DecorationImage(image: NetworkImage(img[0].toString()))
+                                         ),
+                                      ),
 
-                              if (selectedPayment.isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text("Select payment method")),
-                                );
-                                return;
-                              }
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                          child: Text(nme),
+                                      ),
+                                      Text("Price per item : Rs $unitPrice"),
+                                      Text("Quantity : $quantity"),
+                                      Text("Total Amount : Rs $totalPrice"),
 
-                              // Get selected address data
-                              final addressDoc = await FirebaseFirestore.instance
-                                  .collection("Address")
-                                  .doc(selectedAddressId)
-                                  .get();
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Text("Expected Delivery date : $expectedDeliveryDate",
+                                        style: TextStyle(
+                                          color: Colors.green
+                                        ),),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Container(
+                                  width: 150,
+                                  height: 40,
+                                  child: Text("Payment Methods",
+                                    style: TextStyle(
+                                      color: Colors.black,
 
-                              final uid = FirebaseAuth.instance.currentUser!.uid;
-                              await FirebaseFirestore.instance.collection("Oders").add({
-                                "uid": uid,
-                                "Name": nme,
-                                "price": totalPrice,
-                                "totalAmount": finalprice,
-                                "paymentMethod": selectedPayment,
-                                "orderDate": Timestamp.now(),
-                                "expectedDelivery": expectedDeliveryDate, //  ADDRESS STORED
-                                "address": addressDoc.data(),
-                                "status": "Placed",
-                                "Image" : img,
-                                "productId": productId,
+                                    ),),
+                                ),
+                              ),
 
-                              });
+                                 Padding(
+                                   padding: const EdgeInsets.all(8.0),
+                                   child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Container(
+                                          height: 40,
+                                          width: 150,
+                                          child: MaterialButton(
+                                              color: Colors.blue.shade200,
+                                              child: Center(
+                                                child: Text("cash on delivery",
+                                                  style: TextStyle(
+                                                      color: Colors.black
+                                                  ),),
+                                              ),
+                                              onPressed: () {
 
-                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Success()),
-                              );
-                            }
+                                                setState(() {
+                                                  selectedPayment = "Cash on delivery";
+                                                  finalprice = totalPrice + codCharge;
+                                                });
 
+
+                                              }),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Container(
+                                          height: 40,
+                                          width: 120,
+                                          child: MaterialButton(
+                                              color: Colors.blue.shade200,
+                                              child: Text("Razorpay",
+                                                style: TextStyle(
+                                                    color: Colors.black
+                                                ),),
+                                              onPressed: () {
+                                                setState(() {
+                                                  checkOut(productPrice);
+
+                                                });
+                                                FirebaseFirestore.instance.collection("Oders").add({
+
+                                                });
+
+                                              }),
+                                        ),
+                                      )
+                                    ],
+                                                                 ),
+                                 ),
+
+
+
+                            ],
+                          ),
 
                         ),
-                      )
+
+                        Container(
+                          width: 50,
+                          height: 50,
+                          child: MaterialButton(
+                              color: Colors.blue.shade200,
+                              child: Text("Place Oder", style: TextStyle(
+                                color: Colors.black,
+
+                              ),),
+                              onPressed: () async {
+                                if (selectedAddressId == null) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text("Select address")),
+                                  );
+                                  return;
+                                }
+
+                                if (selectedPayment.isEmpty) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text("Select payment method")),
+                                  );
+                                  return;
+                                }
+
+                                // Get selected address data
+                                final addressDoc = await FirebaseFirestore.instance
+                                    .collection("Address")
+                                    .doc(selectedAddressId)
+                                    .get();
+
+                                final uid = FirebaseAuth.instance.currentUser!.uid;
+                                await FirebaseFirestore.instance.collection("Oders").add({
+                                  "uid": uid,
+                                  "Name": nme,
+                                  "price": totalPrice,
+                                  "totalAmount": finalprice,
+                                  "paymentMethod": selectedPayment,
+                                  "orderDate": Timestamp.now(),
+                                  "expectedDelivery": expectedDeliveryDate,
+                                  "address": addressDoc.data(),  // address
+                                  "status": "Placed",
+                                  "Image" : img,
+                                  "productId": productId.toString(),
+
+                                });
+                                final productRef =
+                                FirebaseFirestore.instance.collection("Products").doc(productId);
+
+                                final productSnap = await productRef.get();
+
+                                int currentStock = int.parse(productSnap["Stock"].toString());
+
+                                if (currentStock > 0) {
+                                  await productRef.update({
+                                    "Stock": (currentStock - 1).toString(),
+                                  });
+                                }
+
+                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Success()),
+                                );
+                              }
 
 
-                    ]
-                ),
-              );
-            });
-          } return CircularProgressIndicator();
-        }
+                          ),
+                        )
+
+
+                      ]
+                  ),
+                );
+              });
+            } return CircularProgressIndicator();
+          }
+        ),
+
       ),
-
     );
   }
 }
