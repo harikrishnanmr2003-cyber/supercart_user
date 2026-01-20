@@ -95,15 +95,18 @@ class _CustomedState extends State<Customed> {
 
     final fund = ModalRoute.of(context)!.settings.arguments as Map;
 
-  var img = fund["Image"];
-  var nme = fund["Name"];
-  var rte = fund["price"];
-    int quantity = fund["quantity"];
-  DateTime expectedDeliveryDate = fund["expectedDeliveryDate"];
+
+
+    var img = fund["Image"];
+    var nme = fund["Name"];
+    int rte = fund["price"] ?? 0;
+
+    int quantity = fund["quantity"] ?? 1;
+    int productPrice = int.parse(fund["price"].toString());
+
+    DateTime expectedDeliveryDate = fund["expectedDeliveryDate"];
     String productId = fund["productId"];
-    productPrice = rte is int
-        ? rte
-        : int.parse(rte.toString());
+
 
     int unitPrice = int.parse(
         rte.toString().replaceAll(RegExp(r'[^0-9]'), '')
@@ -380,27 +383,15 @@ class _CustomedState extends State<Customed> {
                                   return;
                                 }
 
-                                // Get selected address data
+                                final uid = FirebaseAuth.instance.currentUser!.uid;
+
+                                //  Get selected address
                                 final addressDoc = await FirebaseFirestore.instance
                                     .collection("Address")
                                     .doc(selectedAddressId)
                                     .get();
 
-                                final uid = FirebaseAuth.instance.currentUser!.uid;
-                                await FirebaseFirestore.instance.collection("Oders").add({
-                                  "uid": uid,
-                                  "Name": nme,
-                                  "price": totalPrice,
-                                  "totalAmount": finalprice,
-                                  "paymentMethod": selectedPayment,
-                                  "orderDate": Timestamp.now(),
-                                  "expectedDelivery": expectedDeliveryDate,
-                                  "address": addressDoc.data(),  // address
-                                  "status": "Placed",
-                                  "Image" : img,
-                                  "productId": productId.toString(),
-
-                                });
+                                // 🔹 Product reference
                                 final productRef =
                                 FirebaseFirestore.instance.collection("Products").doc(productId);
 
@@ -408,15 +399,52 @@ class _CustomedState extends State<Customed> {
 
                                 int currentStock = int.parse(productSnap["Stock"].toString());
 
-                                if (currentStock > 0) {
-                                  await productRef.update({
-                                    "Stock": (currentStock - 1).toString(),
-                                  });
+                                //  OUT OF STOCK
+                                if (currentStock == 0) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text("Product is out of stock")),
+                                  );
+                                  return;
                                 }
 
-                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Success()),
+                                //  NOT ENOUGH STOCK
+                                if (currentStock < quantity) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text("Only $currentStock items left")),
+                                  );
+                                  return;
+                                }
+
+                                // 🔹 SAVE ORDER
+                                await FirebaseFirestore.instance.collection("Oders").add({
+                                  "uid": uid,
+                                  "Name": nme,
+                                  "price": totalPrice,
+                                  "quantity": quantity,
+                                  "totalAmount": finalprice,
+                                  "paymentMethod": selectedPayment,
+                                  "orderDate": Timestamp.now(),
+                                  "expectedDelivery": expectedDeliveryDate,
+                                  "address": addressDoc.data(),
+                                  "status": "Placed",
+                                  "Image": img,
+                                  "productId": productId,
+                                });
+
+                                // 🔹 REDUCE STOCK
+                                int newStock = currentStock - quantity;
+
+                                await productRef.update({
+                                  "Stock": newStock.toString(),
+                                });
+
+                                // 🔹 SUCCESS
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => Success()),
                                 );
                               }
+
 
 
                           ),

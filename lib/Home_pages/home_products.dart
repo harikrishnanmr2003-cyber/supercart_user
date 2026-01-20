@@ -30,6 +30,8 @@ class _HomeProductState extends State<HomeProduct> {
   }
 
 
+
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -366,19 +368,7 @@ class _HomeProductState extends State<HomeProduct> {
                                        ),
                                      ),
                                    ),
-                                   Positioned(
-                                       top: 10,
-                                       right: 10,
 
-                                       child:CircleAvatar(
-                                           backgroundColor: Colors.white,
-                                         child: IconButton(onPressed: () {
-                                           Navigator.push(context, MaterialPageRoute(builder: (context)=>Wishh()));
-                                         },
-                                             icon: Icon(Icons.favorite,
-                                               color: Colors.red,)),
-                                       )
-                                   ),
                                    Align(
                                      alignment: Alignment.bottomCenter,
                                      child: Container(
@@ -457,22 +447,20 @@ class _HomeProductState extends State<HomeProduct> {
                                            ),
                                            onPressed: () {
 
-                                             Navigator.pushNamed((context), "direct",
-
-                                             arguments: {
-
-                                               "Name" : snap["Name"],
-                                               "Image" : snap["Image"],
-                                               "price" : snap["price"],
-                                               "id" : snap.id,
-                                               "expectedDeliveryDate": expectedDeliveryDate,
-                                                "productId": product.id,
-                                               " quantity" : quantity
-
-
-                                             }
-
+                                             Navigator.pushNamed(
+                                               context,
+                                               "direct",
+                                               arguments: {
+                                                 "Name": snap["Name"],
+                                                 "Image": snap["Image"],
+                                                 "price": int.parse(snap["price"].toString()), // ✅ FIX
+                                                 "id": snap.id,
+                                                 "expectedDeliveryDate": expectedDeliveryDate,
+                                                 "productId": snap.id,
+                                                 "quantity": 1,
+                                               },
                                              );
+
 
                                            }),
                                      ),

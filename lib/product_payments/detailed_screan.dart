@@ -524,27 +524,30 @@ class _DetailsState extends State<Details> {
                             padding: const EdgeInsets.all(8.0),
                             child: Container(
                               height: 50,
-                              width: 200,
+                              width: 100,
                               child: MaterialButton(
                                 color: Colors.yellow,
                                 onPressed: (hasSize && SelectedSize == null)
                                     ? null
                                     : () {
-                                  Navigator.pushNamed(context, "buy", arguments: {
-                                    "productId": productId,
-                                    "Name": namee,
-                                    "Image": frame,
-                                    "price": rate,
-                                    "expectedDeliveryDate": expectedDeliveryDate,
-                                    "quantity": quantity,
-                                    "size": SelectedSize,
-                                  }
+                                  Navigator.pushNamed(
+                                    context,
+                                    "buy",
+                                    arguments: {
+                                      "productId": productId,
+                                      "Name": namee,
+                                      "Image": frame,
+                                      "price": int.parse(rate.toString()), // ✅ FIX
+                                      "expectedDeliveryDate": expectedDeliveryDate,
+                                      "quantity": quantity,
+                                      "size": SelectedSize,
+                                    },
                                   );
                                 },
                                 child: const Text("Buy Now"),
-                              )
-
+                              ),
                             ),
+
                           )
                         ],
                       )

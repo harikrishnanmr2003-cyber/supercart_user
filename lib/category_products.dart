@@ -25,6 +25,14 @@ class _CategoryProductsState extends State<CategoryProducts> {
   TextEditingController rate = TextEditingController();
   TextEditingController img = TextEditingController();
 
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      Provider.of<CartWishlistProvider>(context, listen: false)
+          .startListening();
+    });
+  }
 
 
 
@@ -64,6 +72,7 @@ class _CategoryProductsState extends State<CategoryProducts> {
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 childAspectRatio: 0.7,
+                mainAxisExtent: 400,
               ),
               itemBuilder: (context, index) {
                 var data = snapshot.data!.docs[index];

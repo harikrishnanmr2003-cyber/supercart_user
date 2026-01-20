@@ -21,6 +21,8 @@ class _CartsState extends State<Carts> {
       return Scaffold(body: Center(child: Text("Please login")));
     }
 
+
+
     return Scaffold(
       appBar: AppBar(
           backgroundColor: Colors.indigo,
@@ -45,45 +47,88 @@ class _CartsState extends State<Carts> {
             return Center(child: Text("Cart is empty"));
           }
 
-          return ListView.builder(
-            itemCount: snapshot.data!.docs.length,
-            itemBuilder: (context, index) {
-              var data = snapshot.data!.docs[index];
-              return InkWell(
-                onTap: (){
-                  Navigator.pushNamed(context, "items",
-                      arguments: {
-                        "Image": data["Image"],
-                        "Name": data["Name"],
-                        "price": data["price"],
-                        "discription": data["discription"],
-                        "Size": data["Size"],
-                        "Stock" : data["Stock"],
-                        "catogary": data["catogary"],
-                        "id": data.id,
-                        "hasSize": data["hasSize"],
-                        "productId": product.id,
-                        //"count" : snap["count"]
-                      }
-                  );
-                },
-                child: ListTile(
-                  leading: Image.network(data["Image"]),
-                  title: Text(data["Name"]),
-                  subtitle: Text("₹${data["price"]}"),
-                  trailing: IconButton(
-                    icon: Icon(Icons.delete),
-                    onPressed: () {
-                      FirebaseFirestore.instance
-                          .collection("Cart")
-                          .doc(data.id)
-                          .delete();
-                    },
-                  ),
+          return Column(
+            children: [
+              Expanded(
+                child: ListView.builder(
+                  itemCount: snapshot.data!.docs.length,
+                  itemBuilder: (context, index) {
+                    var data = snapshot.data!.docs[index];
+                    return ListTile(
+                      leading: Image.network(data["Image"]),
+                      title: Text(data["Name"]),
+                      subtitle: Text("₹${data["price"]}"),
+                      trailing: IconButton(
+                        icon: Icon(Icons.delete),
+                        onPressed: () {
+                          FirebaseFirestore.instance
+                              .collection("Cart")
+                              .doc(data.id)
+                              .delete();
+                        },
+                      ),
+                    );
+                  },
                 ),
-              );
-            },
+              ),
+
+              // 👇 CHECKOUT BAR
+              Container(
+                padding: EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(color: Colors.grey, blurRadius: 4),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Proceed to Checkout",
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                    ElevatedButton(
+                        onPressed: () {
+                          int totalAmount = 0;
+                          List<Map<String, dynamic>> products = [];
+
+                          for (var doc in snapshot.data!.docs) {
+
+                            int price = 0;
+                            if (doc["price"] != null) {
+                              price = int.tryParse(doc["price"].toString()) ?? 0;
+                            }
+
+                            totalAmount += price;
+
+                            products.add({
+                              "name": doc["Name"] ?? "",
+                              "image": doc["Image"] ?? "",
+                              "price": price,
+                              "productId": doc["productId"] ?? "",
+                            });
+                          }
+
+                          Navigator.pushNamed(
+                            context,
+                            "direct",
+                            arguments: {
+                              "totalAmount": totalAmount,
+                              "products": products,
+                            },
+                          );
+                        },
+
+
+                        child: Text("Checkout"),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           );
+
         },
       ),
     );

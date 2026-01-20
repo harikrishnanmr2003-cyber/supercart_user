@@ -89,7 +89,7 @@ class _TrackState extends State<Track> {
                         padding: const EdgeInsets.all(8.0),
                         child: Container(
                           width: 300,
-                          height: 150,
+                          height: 200,
                          decoration: BoxDecoration(
                            image: DecorationImage(image: NetworkImage(data["Image"][0]))
                          ),
@@ -106,7 +106,7 @@ class _TrackState extends State<Track> {
                         padding: const EdgeInsets.all(8.0),
                         child: Container(
                           width: 200,
-                          height: 100,
+                          height: 60,
                           child: Padding( // address
                             padding: const EdgeInsets.all(8.0),
                             child: Text(
@@ -289,9 +289,22 @@ class _TrackState extends State<Track> {
                             shadowColor: Colors.black,
                             child: Container(
                               width: 200,
-                              height: 80,
+                              height: 50,
                               color: Colors.grey.shade200,
-                              child: Text("total amount "),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text("Total Amount :"),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text(data["totalAmount"].toString()),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
 
